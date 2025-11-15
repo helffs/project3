@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Air Astana</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #d4af37;
+            --light-navy: #003366;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 31, 63, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand .navbar-item {
+            color: var(--gold) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: var(--gold);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .navbar-item {
+            color: white !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-item:hover {
+            background-color: transparent !important;
+            color: var(--gold) !important;
+        }
+        
+        .navbar-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-item:hover::after {
+            width: 80%;
+        }
+        
+        .navbar-burger {
+            color: white !important;
+            height: 3.25rem;
+            width: 3.25rem;
+            background-color: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        
+        .navbar-burger span {
+            background-color: white !important;
+            height: 3px !important;
+            left: calc(50% - 10px);
+            width: 20px !important;
+        }
+        
+        .navbar-burger:hover {
+            background-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .navbar-burger.is-active span {
+            background-color: var(--gold) !important;
+        }
+        
+        .navbar-menu {
+            background-color: var(--navy);
+        }
+        
+        .navbar-menu.is-active {
+            display: block;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+        }
+        
+        .navbar-menu .navbar-end {
+            background-color: transparent;
+        }
+        
+        .navbar-menu .navbar-item {
+            color: white !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .navbar-menu .navbar-item:hover {
+            background-color: rgba(212, 175, 55, 0.2) !important;
+            color: var(--gold) !important;
+        }
+        
+        .page-header {
+            margin-top: 52px;
+            height: 400px;
+            background: linear-gradient(rgba(0,31,63,0.7), rgba(0,31,63,0.7)), url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+        }
+        
+        .contacts-section {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .contacts-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .contact-card {
+            background: linear-gradient(to bottom, #f8f9fa, white);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--navy), var(--light-navy));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 2rem;
+        }
+        
+        .contact-title {
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .contact-details {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .contact-details a {
+            color: var(--navy);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-details a:hover {
+            color: var(--gold);
+        }
+        
+        .form-section {
+            background: linear-gradient(to bottom, #f8f9fa, white);
+            padding: 80px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--navy);
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .field label {
+            color: var(--navy);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .input, .textarea, .select select {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        .select select {
+            font-weight: 600;
+            height: 50px;
+            padding: 12px 40px 12px 45px;
+            font-size: 1.05rem;
+        }
+        
+        .select select option {
+            color: #333;
+            font-weight: 600;
+            padding: 10px;
+        }
+        
+        .select.is-fullwidth {
+            width: 100%;
+        }
+        
+        .select.is-fullwidth select {
+            width: 100%;
+        }
+        
+        .input:focus, .textarea:focus, .select select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: var(--navy);
+            font-weight: bold;
+            border: none;
+            padding: 15px 50px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+        
+        .map-section {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            height: 500px;
+        }
+        
+        .offices-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+        
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .office-card {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .office-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .office-city {
+            color: var(--navy);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .office-info {
+            color: #666;
+            line-height: 2;
+        }
+        
+        .office-info i {
+            color: var(--gold);
+            width: 20px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .social-icon i {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .map-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <span class="logo-icon">
+                        <i class="fas fa-plane"></i>
+                    </span>
+                    <span>AIR ASTANA</span>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="index.html">Главная</a>
+                    <a class="navbar-item" href="about.html">О компании</a>
+                    <a class="navbar-item" href="team.html">Команда</a>
+                    <a class="navbar-item" href="blog.html">Новости</a>
+                    <a class="navbar-item" href="contacts.html">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div>
+            <h1>Контакты</h1>
+            <p>Мы всегда рады помочь вам</p>
+        </div>
+    </section>
+
+    <section class="contacts-section">
+        <div class="contacts-container">
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3 class="contact-title">Телефон</h3>
+                    <div class="contact-details">
+                        <p><strong>Центр поддержки:</strong><br>
+                        <a href="tel:+77272444477">+7 (727) 244-44-77</a></p>
+                        <p><strong>Горячая линия 24/7:</strong><br>
+                        <a href="tel:+77272505050">+7 (727) 250-50-50</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="contact-title">Email</h3>
+                    <div class="contact-details">
+                        <p><strong>Общие вопросы:</strong><br>
+                        <a href="mailto:info@airastana.com">info@airastana.com</a></p>
+                        <p><strong>Поддержка:</strong><br>
+                        <a href="mailto:support@airastana.com">support@airastana.com</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 class="contact-title">Адрес</h3>
+                    <div class="contact-details">
+                        <p><strong>Головной офис:</strong><br>
+                        г. Алматы, ул. Майлина, 2<br>
+                        Бизнес-центр "Nurly Tau"<br>
+                        050000, Казахстан</p>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="contact-title">Режим работы</h3>
+                    <div class="contact-details">
+                        <p><strong>Офис:</strong><br>
+                        Пн-Пт: 09:00 - 18:00<br>
+                        Сб-Вс: Выходной</p>
+                        <p><strong>Call-центр:</strong><br>
+                        Ежедневно, 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2 class="section-title">Напишите нам</h2>
+        <div class="form-container">
+            <form id="contactForm">
+                <div class="columns is-multiline">
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label">Имя *</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" placeholder="Ваше имя" required>
+                                <span class="icon is-left">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label">Фамилия *</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="text" placeholder="Ваша фамилия" required>
+                                <span class="icon is-left">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label">Email *</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="email" placeholder="example@email.com" required>
+                                <span class="icon is-left">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-6">
+                        <div class="field">
+                            <label class="label">Телефон *</label>
+                            <div class="control has-icons-left">
+                                <input class="input" type="tel" placeholder="+7 (___) ___-__-__" required>
+                                <span class="icon is-left">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-12">
+                        <div class="field">
+                            <label class="label">Тема обращения *</label>
+                            <div class="control has-icons-left">
+                                <div class="select is-fullwidth">
+                                    <select required>
+                                        <option value="">Выберите тему</option>
+                                        <option>Бронирование билетов</option>
+                                        <option>Изменение/отмена бронирования</option>
+                                        <option>Вопросы по багажу</option>
+                                        <option>Программа лояльности</option>
+                                        <option>Жалоба</option>
+                                        <option>Предложение</option>
+                                        <option>Другое</option>
+                                    </select>
+                                </div>
+                                <span class="icon is-left">
+                                    <i class="fas fa-list"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-12">
+                        <div class="field">
+                            <label class="label">Сообщение *</label>
+                            <div class="control">
+                                <textarea class="textarea" placeholder="Напишите ваше сообщение..." rows="6" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="column is-12">
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> Отправить сообщение
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <h2 class="section-title">Мы на карте</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2906.8457516766597!2d76.94267831550285!3d43.23147997913847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836f2c27c573a1%3A0x6c4f0a6c4c4c4c4c!2z0YPQuy4g0JzQsNC50LvQuNC90LAsIDIsINCQ0LvQvNCw0YLRiyAwNTAwMDAsINCa0LDQt9Cw0YXRgdGC0LDQvQ!5e0!3m2!1sru!2skz!4v1635789012345!5m2!1sru!2skz" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <section class="offices-section">
+        <h2 class="section-title">Наши офисы</h2>
+        <div class="offices-grid">
+            <div class="office-card">
+                <h3 class="office-city">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Алматы
+                </h3>
+                <div class="office-info">
+                    <p><i class="fas fa-building"></i> ул. Майлина, 2, Бизнес-центр "Nurly Tau"</p>
+                    <p><i class="fas fa-phone"></i> +7 (727) 244-44-77</p>
+                    <p><i class="fas fa-envelope"></i> almaty@airastana.com</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 09:00 - 18:00</p>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3 class="office-city">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Астана
+                </h3>
+                <div class="office-info">
+                    <p><i class="fas fa-building"></i> ул. Кенесары, 40, БЦ "Emerald"</p>
+                    <p><i class="fas fa-phone"></i> +7 (7172) 555-555</p>
+                    <p><i class="fas fa-envelope"></i> astana@airastana.com</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 09:00 - 18:00</p>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3 class="office-city">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Шымкент
+                </h3>
+                <div class="office-info">
+                    <p><i class="fas fa-building"></i> пр. Тауке хана, 25</p>
+                    <p><i class="fas fa-phone"></i> +7 (7252) 333-333</p>
+                    <p><i class="fas fa-envelope"></i> shymkent@airastana.com</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 09:00 - 18:00</p>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3 class="office-city">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Актау
+                </h3>
+                <div class="office-info">
+                    <p><i class="fas fa-building"></i> мкр. 15, д. 78</p>
+                    <p><i class="fas fa-phone"></i> +7 (7292) 444-444</p>
+                    <p><i class="fas fa-envelope"></i> aktau@airastana.com</p>
+                    <p><i class="fas fa-clock"></i> Пн-Пт: 09:00 - 18:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> Air Astana</h3>
+                    <p style="margin-bottom: 50px;">Лучшая авиакомпания Центральной Азии и СНГ по версии Skytrax.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="team.html">Наша команда</a></li>
+                        <li><a href="blog.html">Новости и пресс-релизы</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Пассажирам</h3>
+                    <ul>
+                        <li><a href="#">Онлайн регистрация</a></li>
+                        <li><a href="#">Статус рейса</a></li>
+                        <li><a href="#">Nomad Club</a></li>
+                        <li><a href="#">Багаж</a></li>
+                        <li><a href="#">Специальные услуги</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (727) 244-44-77</li>
+                        <li><i class="fas fa-envelope"></i> info@airastana.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</li>
+                        <li><a href="contacts.html">Все контакты</a></li>
+                    </ul>
+                     </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Air Astana. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                newsCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        newsCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('.news-read-more')) {
+                    const title = this.querySelector('.news-title').textContent;
+                    alert('Открываем новость: ' + title + '\n\nПолная версия будет доступна позже!');
+                }
+            });
+        });
+
+        document.querySelectorAll('.news-read-more').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const title = this.closest('.news-card').querySelector('.news-title').textContent;
+                alert('Читаем полную версию: ' + title + '\n\nКонтент будет доступен в полной версии сайта!');
+            });
+        });
+    </script>
+</body>
+</html>

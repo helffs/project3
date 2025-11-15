@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Astana - Лучшая авиакомпания Центральной Азии</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #d4af37;
+            --light-navy: #003366;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 31, 63, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand .navbar-item {
+            color: var(--gold) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: var(--gold);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .navbar-item {
+            color: white !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-item:hover {
+            background-color: transparent !important;
+            color: var(--gold) !important;
+        }
+        
+        .navbar-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-item:hover::after {
+            width: 80%;
+        }
+        
+        .navbar-burger {
+            color: white !important;
+            height: 3.25rem;
+            width: 3.25rem;
+            background-color: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        
+        .navbar-burger span {
+            background-color: white !important;
+            height: 3px !important;
+            left: calc(50% - 10px);
+            width: 20px !important;
+        }
+        
+        .navbar-burger:hover {
+            background-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .navbar-burger.is-active span {
+            background-color: var(--gold) !important;
+        }
+        
+        .navbar-menu {
+            background-color: var(--navy);
+        }
+        
+        .navbar-menu.is-active {
+            display: block;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+        }
+        
+        .navbar-menu .navbar-end {
+            background-color: transparent;
+        }
+        
+        .navbar-menu .navbar-item {
+            color: white !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .navbar-menu .navbar-item:hover {
+            background-color: rgba(212, 175, 55, 0.2) !important;
+            color: var(--gold) !important;
+        }
+        
+        .hero-slider {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            margin-top: 52px;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,31,63,0.3), rgba(0,31,63,0.7));
+        }
+        
+        .slider-content {
+            position: relative;
+            z-index: 10;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .slider-content h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+        
+        .slider-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+        
+        .flight-search {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .flight-search h2 {
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, var(--gold), #f4d03f);
+            color: var(--navy);
+            font-weight: bold;
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+            color: var(--navy);
+        }
+        
+        .news-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--navy);
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-title {
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .news-text {
+            color: #666;
+            line-height: 1.6;
+            flex: 1;
+        }
+        
+        .news-date {
+            color: var(--gold);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: var(--gold);
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            background: rgba(212, 175, 55, 0.8);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.5rem;
+        }
+        
+        .slider-arrow:hover {
+            background: var(--gold);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .slider-arrow.prev {
+            left: 30px;
+        }
+        
+        .slider-arrow.next {
+            right: 30px;
+        }
+        
+        .why-section {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .why-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        .why-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--navy), var(--light-navy));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 2rem;
+        }
+        
+        .why-title {
+            color: var(--navy);
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .why-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .social-icon i {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        @media screen and (max-width: 1024px) {
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .slider-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slider-content p {
+                font-size: 1rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .slider-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .slider-arrow.prev {
+                left: 10px;
+            }
+            
+            .slider-arrow.next {
+                right: 10px;
+            }
+            
+            .flight-search {
+                padding: 20px;
+            }
+            
+            .hero-slider {
+                height: auto;
+                min-height: 100vh;
+            }
+            
+.navbar-menu {
+    display: none;
+    background: var(--navy);
+    padding: 20px 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+
+.navbar-menu.is-active {
+    display: block;
+}
+
+.navbar-menu .navbar-item {
+    padding: 1rem 1.5rem;
+    font-size: 1.3rem;
+    color: white !important;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar-menu .navbar-item:hover {
+    background: rgba(212, 175, 55, 0.15) !important;
+}
+
+        }
+    </style>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <span class="logo-icon">
+                        <i class="fas fa-plane"></i>
+                    </span>
+                    <span>AIR ASTANA</span>
+                </a>
+                <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const burger = document.querySelector('.navbar-burger');
+  const menu = document.getElementById('navbarMenu');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('is-active');
+    menu.classList.toggle('is-active');
+  });
+});
+</script>
+  <a role="button" class="navbar-burger" data-target="navbarMenu">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+ </a>
+<div id="navbarMenu" class="navbar-menu">
+    <div class="navbar-end">
+        <a class="navbar-item" href="index.html">Главная</a>
+        <a class="navbar-item" href="about.html">О компании</a>
+        <a class="navbar-item" href="team.html">Команда</a>
+        <a class="navbar-item" href="blog.html">Новости</a>
+        <a class="navbar-item" href="contacts.html">Контакты</a>
+    </div>
+</div>
+   </nav>
+</head>
+<body>
+    
+
+    <section class="hero-slider">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80');">
+            <div class="slider-content">
+                <h1>Добро пожаловать в Air Astana</h1>
+                <p>Лучшая авиакомпания Центральной Азии</p>
+                
+                <div class="flight-search">
+                    <h2><i class="fas fa-search"></i> Найти рейсы</h2>
+                    <div class="columns is-multiline">
+                        <div class="column is-6">
+                            <div class="field">
+                                <label class="label">Откуда</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" placeholder="Алматы" value="Алматы">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-plane-departure"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-6">
+                            <div class="field">
+                                <label class="label">Куда</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" placeholder="Астана">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-plane-arrival"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="field">
+                                <label class="label">Дата вылета</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="date">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-calendar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="field">
+                                <label class="label">Дата возврата</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="date">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-calendar"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-4">
+                            <div class="field">
+                                <label class="label">Пассажиры</label>
+                                <div class="control has-icons-left">
+                                    <div class="select is-fullwidth">
+                                        <select>
+                                            <option>1 пассажир</option>
+                                            <option>2 пассажира</option>
+                                            <option>3 пассажира</option>
+                                            <option>4+ пассажиров</option>
+                                        </select>
+                                    </div>
+                                    <span class="icon is-left">
+                                        <i class="fas fa-users"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-12">
+                            <button class="button is-large is-fullwidth search-btn">
+                                <span class="icon">
+                                    <i class="fas fa-search"></i>
+                                </span>
+                                <span>Найти билеты</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=1920&q=80');">
+            <div class="slider-content">
+                <h1>Современный флот</h1>
+                <p>Airbus и Boeing последнего поколения</p>
+            </div>
+        </div>
+        
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1920&q=80');">
+            <div class="slider-content">
+                <h1>Комфорт в небе</h1>
+                <p>Премиальный сервис на всех маршрутах</p>
+            </div>
+        </div>
+        
+        <div class="slider-controls">
+            <span class="slider-dot active" data-slide="0"></span>
+            <span class="slider-dot" data-slide="1"></span>
+            <span class="slider-dot" data-slide="2"></span>
+        </div>
+        
+        <div class="slider-arrow prev" onclick="changeSlide(-1)">
+            <i class="fas fa-chevron-left"></i>
+        </div>
+        <div class="slider-arrow next" onclick="changeSlide(1)">
+            <i class="fas fa-chevron-right"></i>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title">Почему Air Astana</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="why-title">Награды и признание</h3>
+                    <p class="why-text">Многократный лауреат премии Skytrax, лучшая авиакомпания Центральной Азии и СНГ</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3 class="why-title">Современный флот</h3>
+                    <p class="why-text">Airbus A321neo, Boeing 767 и 757 - самые современные самолеты в регионе</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3 class="why-title">Широкая сеть маршрутов</h3>
+                    <p class="why-text">Более 60 направлений по всему миру - Европа, Азия, Ближний Восток</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="why-title">Премиум сервис</h3>
+                    <p class="why-text">Высокий уровень обслуживания на борту и в аэропортах, комфорт на всех этапах путешествия</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="why-title">Безопасность</h3>
+                    <p class="why-text">Высочайшие стандарты безопасности, сертификация IATA и IOSA</p>
+                </div>
+                
+                <div class="why-card">
+                    <div class="why-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3 class="why-title">Nomad Club</h3>
+                    <p class="why-text">Программа лояльности с выгодными бонусами и привилегиями для постоянных пассажиров</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title">Последние новости</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=800&q=80" alt="Новый маршрут">
+                    <div class="news-content">
+                        <h3 class="news-title">Air Astana открывает новый маршрут в Дубай</h3>
+                        <p class="news-text">Мы рады объявить об открытии прямого рейса Алматы-Дубай с ноября 2025 года для удобства пассажиров.</p>
+                        <p class="news-date"><i class="far fa-clock"></i> 10 ноября 2025</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80" alt="Новый самолет">
+                    <div class="news-content">
+                        <h3 class="news-title">Новый A321neo в нашем флоте</h3>
+                        <p class="news-text">Пополнение флота современным экономичным самолетом Airbus A321neo с премиум комфортом.</p>
+                        <p class="news-date"><i class="far fa-clock"></i> 5 ноября 2025</p>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1606768666853-403c90a981ad?w=800&q=80" alt="Награды">
+                    <div class="news-content">
+                        <h3 class="news-title">Лучшая авиакомпания года</h3>
+                        <p class="news-text">Air Astana седьмой раз получила престижную награду Skytrax как лучшая в регионе.</p>
+                        <p class="news-date"><i class="far fa-clock"></i> 1 ноября 2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> Air Astana</h3>
+                    <p style="margin-bottom: 50px;">Лучшая авиакомпания Центральной Азии и СНГ по версии Skytrax.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="team.html">Наша команда</a></li>
+                        <li><a href="blog.html">Новости и пресс-релизы</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Пассажирам</h3>
+                    <ul>
+                        <li><a href="#">Онлайн регистрация</a></li>
+                        <li><a href="#">Статус рейса</a></li>
+                        <li><a href="#">Nomad Club</a></li>
+                        <li><a href="#">Багаж</a></li>
+                        <li><a href="#">Специальные услуги</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (727) 244-44-77</li>
+                        <li><i class="fas fa-envelope"></i> info@airastana.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</li>
+                        <li><a href="contacts.html">Все контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Air Astana. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const number = entry.target.querySelector('.stat-number');
+                    const finalNumber = number.textContent;
+                    animateNumber(number, finalNumber);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        function animateNumber(element, finalNumber) {
+            const duration = 2000;
+            const start = 0;
+            const isPlus = finalNumber.includes('+');
+            const isMillion = finalNumber.includes('M');
+            let end = parseInt(finalNumber.replace(/[+M]/g, ''));
+            
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const current = Math.floor(progress * end);
+                let displayValue = current;
+                
+                if (isMillion) {
+                    displayValue = current + 'M';
+                }
+                if (isPlus) {
+                    displayValue += '+';
+                }
+                
+                element.textContent = displayValue;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    element.textContent = finalNumber;
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+    </script>
+    <script>
+
+document.addEventListener('DOMContentLoaded', () => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const dots = Array.from(document.querySelectorAll('.slider-dot'));
+  const btnPrev = document.querySelector('.slider-arrow.prev');
+  const btnNext = document.querySelector('.slider-arrow.next');
+
+  if (!slides.length) return;
+
+  let current = 0;
+  let animating = false;
+
+  function showSlide(index) {
+    if (animating) return;
+    animating = true;
+    const total = slides.length;
+    index = ((index % total) + total) % total; // корректный круговой индекс
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    if (dots.length) dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    current = index;
+
+    setTimeout(() => { animating = false; }, 350); // безопасный таймаут
+  }
+
+  function changeSlide(delta) { showSlide(current + delta); }
+  if (btnPrev) btnPrev.addEventListener('click', () => changeSlide(-1));
+  if (btnNext) btnNext.addEventListener('click', () => changeSlide(1));
+  dots.forEach(dot => {
+    dot.addEventListener('click', (e) => {
+      const idx = parseInt(dot.dataset.slide, 10);
+      if (!isNaN(idx)) showSlide(idx);
+    });
+  }); 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+  });
+  let startX = 0;
+  let isTouch = false;
+  const sliderArea = document.querySelector('.hero-slider') || document.body;
+  sliderArea.addEventListener('touchstart', (e) => {
+    isTouch = true;
+    startX = e.touches[0].clientX;
+  }, {passive:true});
+  sliderArea.addEventListener('touchend', (e) => {
+    if (!isTouch) return;
+    const endX = e.changedTouches[0].clientX;
+    const diff = endX - startX;
+    if (Math.abs(diff) > 40) {
+      changeSlide(diff > 0 ? -1 : 1);
+    }
+    isTouch = false;
+  });
+  showSlide(0);
+});
+</script>
+
+</body>
+</html>

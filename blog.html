@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости - Air Astana</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #d4af37;
+            --light-navy: #003366;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 31, 63, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand .navbar-item {
+            color: var(--gold) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: var(--gold);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .navbar-item {
+            color: white !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-item:hover {
+            background-color: transparent !important;
+            color: var(--gold) !important;
+        }
+        
+        .navbar-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-item:hover::after {
+            width: 80%;
+        }
+        
+        .navbar-burger {
+            color: white !important;
+            height: 3.25rem;
+            width: 3.25rem;
+            background-color: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        
+        .navbar-burger span {
+            background-color: white !important;
+            height: 3px !important;
+            left: calc(50% - 10px);
+            width: 20px !important;
+        }
+        
+        .navbar-burger:hover {
+            background-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .navbar-burger.is-active span {
+            background-color: var(--gold) !important;
+        }
+        
+        .navbar-menu {
+            background-color: var(--navy);
+        }
+        
+        .navbar-menu.is-active {
+            display: block;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+        }
+        
+        .navbar-menu .navbar-end {
+            background-color: transparent;
+        }
+        
+        .navbar-menu .navbar-item {
+            color: white !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .navbar-menu .navbar-item:hover {
+            background-color: rgba(212, 175, 55, 0.2) !important;
+            color: var(--gold) !important;
+        }
+        
+        .page-header {
+            margin-top: 52px;
+            height: 400px;
+            background: linear-gradient(rgba(0,31,63,0.7), rgba(0,31,63,0.7)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+        }
+        
+        .filter-section {
+            padding: 40px 20px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 12px 30px;
+            border: 2px solid var(--navy);
+            background: white;
+            color: var(--navy);
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--navy), var(--light-navy));
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        
+        .news-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .news-image-wrapper {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        
+        .news-card:hover .news-image {
+            transform: scale(1.1);
+        }
+        
+        .news-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .news-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .news-title {
+            color: var(--navy);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+        
+        .news-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .news-date {
+            color: var(--gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .news-read-more {
+            color: var(--navy);
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .news-read-more:hover {
+            color: var(--gold);
+            gap: 10px;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .social-icon i {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <span class="logo-icon">
+                        <i class="fas fa-plane"></i>
+                    </span>
+                    <span>AIR ASTANA</span>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="index.html">Главная</a>
+                    <a class="navbar-item" href="about.html">О компании</a>
+                    <a class="navbar-item" href="team.html">Команда</a>
+                    <a class="navbar-item" href="blog.html">Новости</a>
+                    <a class="navbar-item" href="contacts.html">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div>
+            <h1>Новости и события</h1>
+            <p>Следите за последними новостями Air Astana</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">Все новости</button>
+            <button class="filter-btn" data-category="company">Компания</button>
+            <button class="filter-btn" data-category="routes">Маршруты</button>
+            <button class="filter-btn" data-category="awards">Награды</button>
+            <button class="filter-btn" data-category="fleet">Флот</button>
+        </div>
+    </section>
+
+    <section class="news-section">
+        <div class="news-grid">
+            <div class="news-card" data-category="routes">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80" alt="Дубай">
+                    <div class="news-category">Маршруты</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Air Astana открывает новый маршрут в Дубай</h3>
+                    <p class="news-text">Мы рады объявить об открытии прямого рейса Алматы-Дубай с ноября 2025 года. Это станет важным шагом в расширении нашей международной сети маршрутов.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 10 ноября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="fleet">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80" alt="A321neo">
+                    <div class="news-category">Флот</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Новый A321neo пополнил наш флот</h3>
+                    <p class="news-text">Современный самолет Airbus A321neo присоединился к флоту Air Astana. Этот самолет отличается повышенной экономичностью и комфортом для пассажиров.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 5 ноября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="awards">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1569428034239-f9565e32e224?w=800&q=80" alt="Награды">
+                    <div class="news-category">Награды</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Air Astana - Лучшая авиакомпания года</h3>
+                    <p class="news-text">Air Astana в седьмой раз подряд получила престижную награду Skytrax как "Лучшая авиакомпания Центральной Азии и СНГ".</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 1 ноября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="company">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=800&q=80" alt="Nomad Club">
+                    <div class="news-category">Компания</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Обновление программы Nomad Club</h3>
+                    <p class="news-text">Мы рады представить обновленную программу лояльности Nomad Club с новыми преимуществами и партнерскими программами.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 28 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="routes">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80" alt="Лондон">
+                    <div class="news-category">Маршруты</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Возобновление рейсов в Лондон</h3>
+                    <p class="news-text">С декабря 2025 года возобновляются прямые рейсы Алматы-Лондон три раза в неделю на современных Boeing 767-300ER.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 25 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="company">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80" alt="Экология">
+                    <div class="news-category">Компания</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Экологическая инициатива Air Astana</h3>
+                    <p class="news-text">Air Astana запускает программу по сокращению углеродного следа с целью достичь углеродной нейтральности к 2030 году.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 20 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="fleet">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" alt="Boeing">
+                    <div class="news-category">Флот</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Модернизация салонов Boeing 767</h3>
+                    <p class="news-text">Завершена модернизация салонов флота Boeing 767 с установкой новых кресел и развлекательных систем последнего поколения.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 15 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="awards">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1464037866556-6812c9d1c72e?w=800&q=80" alt="Безопасность">
+                    <div class="news-category">Награды</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Сертификат IOSA продлен</h3>
+                    <p class="news-text">Air Astana успешно прошла аудит IOSA и продлила сертификат на следующие два года, подтвердив высокие стандарты безопасности.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 10 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="news-card" data-category="routes">
+                <div class="news-image-wrapper">
+                    <img class="news-image" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80" alt="Сингапур">
+                    <div class="news-category">Маршруты</div>
+                </div>
+                <div class="news-content">
+                    <h3 class="news-title">Новый маршрут в Сингапур</h3>
+                    <p class="news-text">Планируется открытие прямых рейсов Алматы-Сингапур с марта 2026 года, что откроет новые возможности для бизнеса и туризма.</p>
+                    <div class="news-footer">
+                        <span class="news-date"><i class="far fa-clock"></i> 5 октября 2025</span>
+                        <a href="#" class="news-read-more">Читать далее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> Air Astana</h3>
+                    <p style="margin-bottom: 50px;">Лучшая авиакомпания Центральной Азии и СНГ по версии Skytrax.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="team.html">Наша команда</a></li>
+                        <li><a href="blog.html">Новости и пресс-релизы</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Пассажирам</h3>
+                    <ul>
+                        <li><a href="#">Онлайн регистрация</a></li>
+                        <li><a href="#">Статус рейса</a></li>
+                        <li><a href="#">Nomad Club</a></li>
+                        <li><a href="#">Багаж</a></li>
+                        <li><a href="#">Специальные услуги</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (727) 244-44-77</li>
+                        <li><i class="fas fa-envelope"></i> info@airastana.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</li>
+                        <li><a href="contacts.html">Все контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Air Astana. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const newsCards = document.querySelectorAll('.news-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                newsCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        newsCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('.news-read-more')) {
+                    const title = this.querySelector('.news-title').textContent;
+                    alert('Открываем новость: ' + title + '\n\nПолная версия будет доступна позже!');
+                }
+            });
+        });
+
+        document.querySelectorAll('.news-read-more').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const title = this.closest('.news-card').querySelector('.news-title').textContent;
+                alert('Читаем полную версию: ' + title + '\n\nКонтент будет доступен в полной версии сайта!');
+            });
+        });
+    </script>
+</body>
+</html>

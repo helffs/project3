@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команда - Air Astana</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #d4af37;
+            --light-navy: #003366;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(0, 31, 63, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand .navbar-item {
+            color: var(--gold) !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            background: var(--gold);
+            color: var(--navy);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .navbar-item {
+            color: white !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-item:hover {
+            background-color: transparent !important;
+            color: var(--gold) !important;
+        }
+        
+        .navbar-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .navbar-item:hover::after {
+            width: 80%;
+        }
+        
+        .navbar-burger {
+            color: white !important;
+            height: 3.25rem;
+            width: 3.25rem;
+            background-color: rgba(212, 175, 55, 0.3);
+            border-radius: 4px;
+        }
+        
+        .navbar-burger span {
+            background-color: white !important;
+            height: 3px !important;
+            left: calc(50% - 10px);
+            width: 20px !important;
+        }
+        
+        .navbar-burger:hover {
+            background-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .navbar-burger.is-active span {
+            background-color: var(--gold) !important;
+        }
+        
+        .navbar-menu {
+            background-color: var(--navy);
+        }
+        
+        .navbar-menu.is-active {
+            display: block;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+        }
+        
+        .navbar-menu .navbar-end {
+            background-color: transparent;
+        }
+        
+        .navbar-menu .navbar-item {
+            color: white !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .navbar-menu .navbar-item:hover {
+            background-color: rgba(212, 175, 55, 0.2) !important;
+            color: var(--gold) !important;
+        }
+        
+        .page-header {
+            margin-top: 52px;
+            height: 400px;
+            background: linear-gradient(rgba(0,31,63,0.7), rgba(0,31,63,0.7)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .page-header p {
+            font-size: 1.3rem;
+            margin-top: 15px;
+        }
+        
+        .team-section {
+            padding: 80px 20px;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: var(--navy);
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+            margin: 20px auto 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .team-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            position: relative;
+        }
+        
+        .team-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,31,63,0.9));
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .team-card:hover .team-overlay {
+            opacity: 1;
+        }
+        
+        .team-bio {
+            color: white;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .team-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .team-name {
+            color: var(--navy);
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .team-position {
+            color: var(--gold);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .team-achievements {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .social-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-btn i {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .social-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+        
+        .values-section {
+            padding: 80px 20px;
+            background: linear-gradient(to bottom, #f8f9fa, white);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--navy), var(--light-navy));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+        
+        .value-title {
+            color: var(--navy);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .value-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--light-navy) 100%);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-section a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+        
+        .social-icon i {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            color: rgba(255,255,255,0.7);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <span class="logo-icon">
+                        <i class="fas fa-plane"></i>
+                    </span>
+                    <span>AIR ASTANA</span>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="index.html">Главная</a>
+                    <a class="navbar-item" href="about.html">О компании</a>
+                    <a class="navbar-item" href="team.html">Команда</a>
+                    <a class="navbar-item" href="blog.html">Новости</a>
+                    <a class="navbar-item" href="contacts.html">Контакты</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div>
+            <h1>Наша команда</h1>
+            <p>Профессионалы, создающие лучший сервис</p>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <h2 class="section-title">Руководство компании</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://th.bing.com/th/id/R.6732e777c7e48c14aece430dac1845ec?rik=daWzntT1wYESfQ&riu=http%3a%2f%2fstatic.tildacdn.com%2ftild6532-3665-4464-a534-316165393862%2fW-11.jpg&ehk=RAMafxBgdRz3JgwKA%2brhPto4LCUw6gbo7CCPnr3Wkyk%3d&risl=&pid=ImgRaw&r=0" alt="CEO">
+                    <div class="team-overlay">
+                        <p class="team-bio">Более 20 лет опыта в авиационной отрасли. Вывел Air Astana в топ авиакомпаний региона.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Максим Геннадевич</h3>
+                    <p class="team-position">Президент и CEO</p>
+                    <p class="team-achievements">7x Награды Skytrax • Топ-руководитель Forbes • Член правления IATA</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444477" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="CFO">
+                    <div class="team-overlay">
+                        <p class="team-bio">Эксперт в финансовом менеджменте. Обеспечила устойчивый рост компании за последние 10 лет.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Айгерим Нурсултанова</h3>
+                    <p class="team-position">Финансовый директор</p>
+                    <p class="team-achievements">MBA Гарвард • 15 лет в авиации • Лучший CFO 2024</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444478" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80" alt="COO">
+                    <div class="team-overlay">
+                        <p class="team-bio">Специалист по операционной эффективности. Модернизировал все бизнес-процессы компании.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Марк Федоров</h3>
+                    <p class="team-position">Операционный директор</p>
+                    <p class="team-achievements">Сертификат Boeing • 98% пунктуальность • Аудитор IOSA</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444479" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://tse2.mm.bing.net/th/id/OIP.bzb0NMWovSFbAj6wCP3GOAAAAA?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=199&h=298&c=7&dpr=1,3&o=7&rm=3" alt="Safety">
+                    <div class="team-overlay">
+                        <p class="team-bio">Гарант безопасности полетов. Внедрила передовые системы контроля качества и безопасности.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Динара Абдуллаева</h3>
+                    <p class="team-position">Директор по безопасности</p>
+                    <p class="team-achievements">Сертификат ICAO • Нулевые инциденты • Награда за безопасность</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444480" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://tse1.mm.bing.net/th/id/OIP.tUPyv71ucMNLCGx42Y_qzAHaIy?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=178&h=211&c=7&dpr=1,3&o=7&rm=3" alt="Marketing">
+                    <div class="team-overlay">
+                        <p class="team-bio">Креативный стратег с глобальным видением. Сделал Air Astana узнаваемым брендом в мире.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Александр Смирнов</h3>
+                    <p class="team-position">Директор по маркетингу</p>
+                    <p class="team-achievements">Узнаваемость бренда +150% • 2М+ подписчиков • CMO года</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444481" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div style="position: relative;">
+                    <img class="team-photo" src="https://tse1.mm.bing.net/th/id/OIP.BCuhp-icsWlFufA5mRyqGgHaLH?cb=ucfimg2&pid=ImgDet&ucfimg=1&w=178&h=267&c=7&dpr=1,3&o=7&rm=3" alt="IT">
+                    <div class="team-overlay">
+                        <p class="team-bio">Технологический визионер. Руководит цифровой трансформацией компании.</p>
+                    </div>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Ержан Кенжебеков</h3>
+                    <p class="team-position">IT-директор</p>
+                    <p class="team-achievements">Лидер цифровой трансформации • Эксперт по AI • Награда за инновации</p>
+                    <div class="team-social">
+                        <a href="https://wa.me/77272444482" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <h2 class="section-title">Наши ценности</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="value-title">Безопасность</h3>
+                <p class="value-text">Безопасность - наш главный приоритет в каждом полете</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3 class="value-title">Качество</h3>
+                <p class="value-text">Стремление к совершенству во всех аспектах сервиса</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="value-title">Команда</h3>
+                <p class="value-text">Сильная команда профессионалов - основа нашего успеха</p>
+            </div>
+
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="value-title">Инновации</h3>
+                <p class="value-text">Внедрение новейших технологий и лучших практик</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> Air Astana</h3>
+                    <p style="margin-bottom: 50px;">Лучшая авиакомпания Центральной Азии и СНГ по версии Skytrax.</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com" target="_blank" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://youtube.com" target="_blank" class="social-icon">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Компания</h3>
+                    <ul>
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="team.html">Наша команда</a></li>
+                        <li><a href="blog.html">Новости и пресс-релизы</a></li>
+                        <li><a href="#">Карьера</a></li>
+                        <li><a href="#">Партнеры</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Пассажирам</h3>
+                    <ul>
+                        <li><a href="#">Онлайн регистрация</a></li>
+                        <li><a href="#">Статус рейса</a></li>
+                        <li><a href="#">Nomad Club</a></li>
+                        <li><a href="#">Багаж</a></li>
+                        <li><a href="#">Специальные услуги</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +7 (727) 244-44-77</li>
+                        <li><i class="fas fa-envelope"></i> info@airastana.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Алматы, Казахстан</li>
+                        <li><a href="contacts.html">Все контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Air Astana. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach(el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
